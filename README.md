@@ -14,7 +14,9 @@ Install dependencies with `npm install`, then start the app with `npm start`. It
 
 **Fix:** `lib/invoice.js` now uses `pricing.computeTotals()` so invoice figures follow checkout’s per-line HSN slabs, subtotal-based coupon and cap, discount-before-tax calculation, CGST/SGST split, and final total.
 
-**Verification:** Invoice tests cover mixed 5%/12% HSN items (#1001), SAVE10 (#1002), the ₹150 SAVE10 cap on a ₹2,240 subtotal (#1004), and 18% items without a coupon (#1008). The invoice route was verified in a temporary copy; the tested order rendered without a reconciliation warning. No screenshot image was saved in the repository.
+**Verification:** Invoice tests cover mixed 5%/12% HSN items (#1001), SAVE10 (#1002), the ₹150 SAVE10 cap on a ₹2,240 subtotal (#1004), and 18% items without a coupon (#1008). The invoice route was verified in a temporary copy; the tested order rendered without a reconciliation warning.
+![Ticket No 1 Resolution](docs/screenshots/TicketNo1.png)
+ 
 
 ### Order history dates and Khata settlement balances
 
@@ -22,7 +24,9 @@ Install dependencies with `npm install`, then start the app with `npm start`. It
 
 **Fix:** `lib/dates.js` now normalizes stored and picker dates to sortable `YYYY-MM-DD` keys, and `orders.list()` sorts those keys newest first. `getFiscalYear()` uses the normalized key. `ledger.recordSettlement()` converts numeric strings before arithmetic and rejects invalid, non-finite, zero, and negative amounts.
 
-**Verification:** Tests cover mixed date ordering and inclusive ISO filters, fiscal year boundaries, numeric and string settlements, invalid amounts, and Meera’s corrected balance of ₹732.01 after a ₹500 settlement.
+**Verification:** Tests cover mixed date ordering and inclusive ISO filters, fiscal year boundaries, numeric and string settlements, invalid amounts, and Meera’s corrected balance of ₹732.01 after a ₹500 settlement. The UI screenshot below is an issue-reference image, not proof of the fix: its visible order dates are not newest first, the date inputs show 2026 while listed orders are from 2022, and it does not show a Khata settlement. The Apply Filter button is visible, so the screenshot does not establish whether those dates were applied.
+
+![Ticket 2 order-history screenshot showing the reported ordering/date-filter concern](docs/screenshots/ticket-2-order-history.png)
 
 ### Last sellable unit rejected and cancellation did not restore stock
 
@@ -39,3 +43,4 @@ Run `node --test` from the repository root. The suite covers invoice calculation
 ### Test run screenshot
 
 ![Terminal output showing all 25 tests passing](docs/screenshots/node-test-results.png)
+ 
