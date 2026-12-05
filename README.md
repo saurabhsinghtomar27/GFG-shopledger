@@ -35,3 +35,7 @@ Install dependencies with `npm install`, then start the app with `npm start`. It
 ## Test Suite
 
 Run `node --test` from the repository root. The suite covers invoice calculations, order date handling, Khata settlements, and inventory/cancellation behavior.
+
+### Test run screenshot
+
+![Terminal output showing all 25 tests passing](docs/screenshots/node-test-results.png)
